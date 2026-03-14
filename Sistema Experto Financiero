@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Sistema Experto en Finanzas</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f2f2f2;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:420px;
+margin:auto;
+box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px;
+background:#1e293b;
+color:white;
+border:none;
+cursor:pointer;
+width:100%;
+border-radius:5px;
+}
+
+button:hover{
+background:#334155;
+}
+
+.result{
+margin-top:20px;
+padding:15px;
+background:#f1f5f9;
+border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Sistema Experto Financiero</h2>
+
+<label>Ingreso mensual</label>
+<input type="number" id="ingreso">
+
+<label>Tipo de empleo</label>
+<select id="empleo">
+<option value="estable">Estable</option>
+<option value="temporal">Temporal</option>
+</select>
+
+<label>Historial crediticio</label>
+<select id="historial">
+<option value="bueno">Bueno</option>
+<option value="regular">Regular</option>
+<option value="malo">Malo</option>
+</select>
+
+<label>Deudas actuales</label>
+<input type="number" id="deudas">
+
+<button onclick="evaluar()">Evaluar crédito</button>
+
+<div class="result" id="resultado"></div>
+
+</div>
+
+<script>
+
+function evaluar(){
+
+let ingreso = parseFloat(document.getElementById("ingreso").value);
+let empleo = document.getElementById("empleo").value;
+let historial = document.getElementById("historial").value;
+let deudas = parseFloat(document.getElementById("deudas").value);
+
+let perfil="";
+let riesgo="";
+let decision="";
+
+if(isNaN(ingreso) || isNaN(deudas)){
+document.getElementById("resultado").innerHTML = "Ingrese todos los datos.";
+return;
+}
+
+if(ingreso > 15000 && empleo === "estable"){
+perfil="Estable";
+}else{
+perfil="Inestable";
+}
+
+if(historial === "bueno" && deudas <= ingreso*0.5){
+riesgo="Bajo";
+}else if(deudas > ingreso*0.5){
+riesgo="Alto";
+}else{
+riesgo="Medio";
+}
+
+if(perfil === "Estable" && riesgo === "Bajo"){
+decision="CRÉDITO APROBADO";
+}else if(riesgo === "Alto"){
+decision="CRÉDITO RECHAZADO";
+}else{
+decision="REVISIÓN MANUAL";
+}
+
+document.getElementById("resultado").innerHTML = `
+Perfil financiero: ${perfil}<br>
+Nivel de riesgo: ${riesgo}<br>
+Decisión: <b>${decision}</b>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
